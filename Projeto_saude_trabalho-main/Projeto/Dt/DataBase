@@ -1,0 +1,24 @@
+import sqlite3
+from datetime import datetime
+
+DB_NAME = "unesc_saude.db"
+
+def connect():
+    return sqlite3.connect(DB_NAME)
+
+def create_table():
+    try:
+        with connect() as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS patients (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    birthdate TEXT NOT NULL,
+                    height REAL NOT NULL,
+                    weight REAL NOT NULL,
+                    biological_gender TEXT NOT NULL
+                );
+            """)
+            conn.commit()
+    except sqlite3.Error as e:
+        print(f"Erro ao criar tabela: {e}")
